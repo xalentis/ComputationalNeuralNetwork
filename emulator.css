@@ -1,0 +1,39 @@
+.center_text {
+  text-align: center;
+}
+
+.buttons {
+  display:flex;
+}
+
+.disabled {
+  display: none;
+}
+
+.enabled {
+  display: flex;
+}
+
+.about {
+  text-align: center;
+}
+
+.numeric_wide {
+  width:160px;
+}
+
+.artifact_buttons {
+  display:flex
+}
+
+.artifact_box {
+width:200px
+}
+
+.single_column {
+  grid-template-columns: 1fr;
+}
+
+.small_font {
+  font-size: x-small;
+}

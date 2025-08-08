@@ -1,0 +1,116 @@
+Welcome to the Neural Memory Simulator, an advanced tool for exploring the intricate relationship between neural activity, memory formation, and cellular metabolism. This simulator models a small patch of the cerebral cortex, providing insights into how the brain learns and remembers, and how these processes are constrained by its energy supply.
+
+---
+
+**Quick Start Guide**
+
+1. **Configure Parameters**: Use the Options pane to adjust simulation parameters.
+2. **Start Simulation**: Click the Start button from the menu.
+3. **Observe**: View visualizations:
+   - Network layout
+   - Ion Channel dynamics
+   - Raster Plot
+   - ATP Levels
+   - Energy Consumption
+4. **Analyze Results**: After completion, summary metrics are displayed.
+5. **Reset**: Use the Reset button to start fresh.
+
+---
+
+**Understanding the Visualizations**
+
+**Network Visualization**
+- Green Circles: Input neurons
+- Blue/Orange/Pink Circles: Pyramidal cells
+- Red Diamonds: Inhibitory neurons
+- White Circles: Neurons that fired recently
+- White Lines: Active synapses
+
+**Ion Channel Plot**
+- `m` (yellow): Na⁺ activation variable
+- `h` (red): Na⁺ inactivation variable
+- `n` (blue): K⁺ activation variable
+
+**Raster Plot**
+- Y-axis: Neuron ID
+- X-axis: Time in ms
+- Green dots: Excitatory spikes
+- Red dots: Inhibitory spikes
+
+**ATP Level Plot**
+- Displays average ATP over time
+- Drops during high activity, replenishes slowly
+
+**Energy Consumption Plot**
+- Total estimated energy use per timestep
+- Scaled up to human-brain equivalence
+
+---
+
+**Interpreting the Results**
+
+- **Average Self-Similarity**: Indicates memory stability (ideal close to 1.0)
+- **Average Cross-Similarity**: Lower values mean better memory separation
+- **Separability Score**: Calculated as `Self - Cross`
+- **Completion Accuracy**: Tests recall from partial cues
+
+---
+
+**Input Parameters**
+
+- **Input Patterns**: Number of patterns used for training/testing (default: 5)
+- **Input Neurons**: Number of neurons in the input layer (default: 32)
+- **Input Current (pA)**: Strength of external stimulus (default: 400.0)
+- **Input Duration (ms)**: Time a pattern is shown (default: 100.0)
+- **Input Bits**: Number of active neurons per input pattern (default: 20)
+
+---
+
+**Network Parameters**
+
+- **Neurons**: Total number of simulated neurons (default: 100; max: 2000)
+- **Neural Layers**: Number of processing layers beyond input (default: 3)
+- **Excitatory Ratio**: Proportion of excitatory neurons (default: 0.8)
+
+---
+
+**Connectivity & Plasticity**
+
+- **Local Connectivity Probability**: Chance of nearby neuron connection (default: 0.3)
+- **Distant Connectivity Probability**: Chance of long-range connections (default: 0.05)
+- **Lateral Inhibition Probability**: Inhibitory control strength (default: 0.4)
+- **Excitatory Weight**: Initial excitatory synapse strength (default: 45.0)
+- **Inhibitory Weight**: Initial inhibitory synapse strength (default: 80.0)
+- **STDP Window (ms)**: Spike-timing learning window (default: 50.0)
+- **Synaptogenesis Threshold**: Threshold for forming new synapses (default: 0.5)
+- **Pruning Threshold**: Minimum weight for retaining synapse (default: 5.0)
+- **Synaptogenesis Interval (ms)**: How often rewiring occurs (default: 100.0)
+
+---
+
+**Simulation Parameters**
+
+- **Simulation Time (ms)**: Duration per trial (default: 100; up to 1600)
+- **Time Step (ms)**: Integration resolution (default: 0.1)
+- **Training Epochs**: Repetitions of patterns (default: 5)
+- **Activity Window (ms)**: Recent activity history length (default: 50.0)
+
+---
+
+**Metabolism Parameters**
+
+- **Blood Glucose (mM)**: Brain’s main energy source (default: 5.0)
+- **Blood Ketones (mM)**: Alternative energy fuel (default: 0.1)
+- **GLUT1 Efficiency**: Glucose transporter efficiency (default: 1.0)
+- **PDC Efficiency**: Glycolysis-to-respiration efficiency (default: 1.0)
+- **MCT1 Efficiency**: Ketone/lactate transporter function (default: 1.0)
+- **Complex I Efficiency**: Mitochondrial ATP production efficiency (default: 1.0)
+- **Metabolic Scaling Alpha (α)**: Amplifier for small network deficits (default: 0.1, up to ~7.63)
+
+---
+
+**Notes**
+
+- Use smaller simulation sizes for faster runs.
+- Increase **alpha** to simulate whole-brain impact.
+- Reduce **Complex I** or **GLUT1** for pathological states like bipolar disorder.
